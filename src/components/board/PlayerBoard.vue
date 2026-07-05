@@ -29,8 +29,8 @@ const emit = defineEmits<{
 
 <template>
   <section
-    class="flex h-full flex-col gap-4 rounded-2xl border bg-card px-3 pb-4 pt-2 shadow-sm"
-    style="--cell: clamp(1.5rem, 7vw, 2.6rem); --gap: clamp(0.2rem, 1vw, 0.3rem)"
+    class="flex h-full flex-col gap-4 rounded-2xl border bg-card px-3 pb-4 pt-2 shadow-sm [--cell:clamp(2rem,min(12.5vw,5.5svh),2.9rem)] md:[--cell:clamp(2.5rem,min(6vw,7svh),3.5rem)] xl:[--cell:clamp(1.75rem,min(3.6vw,7svh),3.25rem)]"
+    style="--gap: clamp(0.2rem, 1vw, 0.3rem)"
   >
     <header class="relative">
       <p class="absolute left-0 top-1 text-xs font-medium text-muted-foreground">
@@ -44,9 +44,13 @@ const emit = defineEmits<{
       />
     </header>
 
-    <div class="flex items-start justify-center gap-[calc(var(--gap)*4)]">
+    <!-- Mobile stacks vertically (wall on top, tiling rows below) to save width;
+         wider screens sit them side by side like the physical board. -->
+    <div
+      class="flex flex-col-reverse items-center gap-[calc(var(--gap)*4)] xl:flex-row xl:items-start xl:justify-center"
+    >
       <PatternLines
-        class="flex-1"
+        class="xl:flex-1"
         :board="board"
         :active-color="activeColor"
         :interactive="interactive"

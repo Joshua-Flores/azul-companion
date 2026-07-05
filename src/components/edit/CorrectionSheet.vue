@@ -158,7 +158,7 @@ function pickLineColor(c: TileColor) {
               v-for="c in TILE_COLORS"
               :key="c"
               type="button"
-              class="rounded-[20%] transition-transform active:scale-95"
+              class="rounded-none transition-transform active:scale-95"
               :class="lineColor === c ? 'ring-2 ring-foreground ring-offset-2 ring-offset-background' : ''"
               :aria-label="`${c} tile`"
               @click="pickLineColor(c)"

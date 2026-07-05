@@ -27,7 +27,7 @@ function cellState(r: number, c: number) {
 </script>
 
 <template>
-  <div class="grid grid-cols-5 gap-[var(--gap)]">
+  <div class="grid grid-cols-5 gap-[var(--gap)] rounded-md bg-secondary p-[var(--gap)]">
     <template v-for="r in 5" :key="r">
       <component
         :is="interactive ? 'button' : 'div'"
@@ -35,7 +35,7 @@ function cellState(r: number, c: number) {
         :key="c"
         v-long-press="() => interactive && emit('longCell', r - 1, c - 1)"
         :type="interactive ? 'button' : undefined"
-        class="relative w-(--cell) rounded-[18%]"
+        class="relative w-(--cell)"
         :aria-label="`Wall row ${r} column ${c}`"
       >
         <Tile
@@ -46,7 +46,7 @@ function cellState(r: number, c: number) {
         />
         <span
           v-if="cellState(r - 1, c - 1).highlighted"
-          class="pointer-events-none absolute -inset-0.5 rounded-[22%] ring-2 ring-foreground/80"
+          class="pointer-events-none absolute -inset-0.5 rounded-none ring-2 ring-foreground/80"
         />
       </component>
     </template>
@@ -71,7 +71,7 @@ function cellState(r: number, c: number) {
     animation: none;
     outline: 3px solid currentColor;
     outline-offset: 2px;
-    border-radius: 18%;
+    border-radius: 0;
   }
 }
 </style>

@@ -31,7 +31,7 @@ function itemAt(slot: number): FloorItem | null {
       aria-label="Floor line"
       @click="emit('tapFloor')"
     >
-      <div class="grid grid-cols-7 gap-[var(--gap)]">
+      <div class="grid grid-cols-7 gap-[var(--gap)] max-w-[calc(var(--cell)*7_+_var(--gap)*6)]">
         <span
           v-for="(penalty, i) in FLOOR_PENALTIES"
           :key="i"

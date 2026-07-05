@@ -24,7 +24,7 @@ const emit = defineEmits<{
 
 <style scoped>
 .glaze-numeral {
-  font-size: clamp(4rem, 22vw, 6.5rem);
+  font-size: clamp(2.5rem, 13vw, 4rem);
   font-variation-settings: 'SOFT' 60, 'WONK' 0;
   text-shadow:
     0 1px 0 rgb(255 255 255 / 0.55),

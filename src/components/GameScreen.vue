@@ -76,14 +76,24 @@ const playing = computed(() => !state.value.finished)
 
     <!-- board pager: edge-peek horizontal swipe -->
     <div
-      class="flex flex-1 snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden px-[6vw] py-2"
-      :class="state.boards.length === 1 ? 'justify-center' : ''"
+      class="flex flex-1 snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden px-[6vw] py-2 md:gap-6 md:px-8"
+      :class="
+        state.boards.length === 1
+          ? 'justify-center'
+          : state.boards.length === 2
+            ? 'md:justify-center'
+            : ''
+      "
     >
       <div
         v-for="(board, p) in state.boards"
         :key="p"
         class="h-full shrink-0 snap-center"
-        :class="state.boards.length === 1 ? 'w-full' : 'w-[88vw] max-w-md'"
+        :class="
+          state.boards.length === 1
+            ? 'w-full md:max-w-3xl'
+            : 'w-[88vw] max-w-md md:w-[47vw] md:max-w-3xl'
+        "
       >
         <PlayerBoard
           :board="board"

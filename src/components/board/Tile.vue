@@ -36,22 +36,22 @@ const solid: Record<TileColor, string> = {
   >
   <span
     v-else-if="color && !ghost"
-    :class="cn('relative aspect-square overflow-hidden rounded-[18%] shadow-sm', solid[color], props.class)"
+    :class="cn('relative block aspect-square overflow-hidden rounded-none tile-raised', solid[color], props.class)"
   >
     <!-- ceramic gloss -->
     <span
-      class="pointer-events-none absolute inset-0 rounded-[18%] bg-gradient-to-br from-white/45 via-white/10 to-transparent"
+      class="pointer-events-none absolute inset-0 rounded-none bg-gradient-to-br from-white/45 via-white/10 to-transparent"
     />
-    <span class="pointer-events-none absolute inset-0 rounded-[18%] ring-1 ring-inset ring-black/15" />
+    <span class="pointer-events-none absolute inset-0 rounded-none ring-1 ring-inset ring-black/15" />
   </span>
   <span
     v-else-if="color && ghost"
-    :class="cn('relative aspect-square rounded-[18%] border border-border', props.class)"
+    :class="cn('relative block aspect-square rounded-none tile-socket', props.class)"
   >
-    <span :class="cn('absolute inset-[12%] rounded-[18%] opacity-25', solid[color])" />
+    <span :class="cn('absolute inset-0 rounded-none opacity-[0.13]', solid[color])" />
   </span>
   <span
     v-else
-    :class="cn('aspect-square rounded-[18%] border border-border bg-foreground/[0.04]', props.class)"
+    :class="cn('block aspect-square rounded-none bg-foreground/[0.02] tile-socket', props.class)"
   />
 </template>

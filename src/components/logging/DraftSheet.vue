@@ -105,10 +105,10 @@ function confirm() {
             v-for="c in TILE_COLORS"
             :key="c"
             type="button"
-            class="relative rounded-[20%] transition-transform active:scale-95"
+            class="relative rounded-none transition-transform active:scale-95"
             :class="[
               !isLegal(c) ? 'opacity-25 grayscale' : '',
-              color === c ? 'scale-105 ring-2 ring-foreground ring-offset-2 ring-offset-background rounded-[18%]' : '',
+              color === c ? 'scale-105 ring-2 ring-foreground ring-offset-2 ring-offset-background' : '',
             ]"
             :disabled="!isLegal(c)"
             :aria-label="`${c} tile`"
