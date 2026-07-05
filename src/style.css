@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Azulejo palette.
+ * Surface: warm ceramic off-white. Ink: deep cobalt — the single structural color
+ * for lines, ghosts, text and chrome. The five tile colors exist only as
+ * --tile-* tokens and are referenced exclusively by Tile.vue.
+ */
+:root {
+  --ceramic: oklch(0.965 0.016 84);
+  --cobalt: oklch(0.37 0.132 263);
+
+  --background: var(--ceramic);
+  --foreground: var(--cobalt);
+  --card: oklch(0.975 0.012 84);
+  --card-foreground: var(--cobalt);
+  --popover: oklch(0.975 0.012 84);
+  --popover-foreground: var(--cobalt);
+  --primary: var(--cobalt);
+  --primary-foreground: var(--ceramic);
+  --secondary: oklch(0.93 0.02 84);
+  --secondary-foreground: var(--cobalt);
+  --muted: oklch(0.93 0.02 84);
+  --muted-foreground: oklch(0.52 0.08 263);
+  --accent: oklch(0.91 0.026 84);
+  --accent-foreground: var(--cobalt);
+  --destructive: oklch(0.5 0.17 27);
+  --destructive-foreground: var(--ceramic);
+  --border: oklch(0.37 0.132 263 / 0.18);
+  --input: oklch(0.37 0.132 263 / 0.24);
+  --ring: oklch(0.37 0.132 263 / 0.5);
+  --radius: 0.625rem;
+
+  /* Tile colors — used only by Tile.vue */
+  --tile-blue: oklch(0.51 0.155 255);
+  --tile-yellow: oklch(0.78 0.14 84);
+  --tile-red: oklch(0.52 0.17 27);
+  --tile-black: oklch(0.26 0.02 280);
+  --tile-teal: oklch(0.7 0.09 190);
+}
+
+/* Lamp-lit variant: deep indigo surface, pale ink, pale tiles. */
+.dark {
+  --indigo-surface: oklch(0.23 0.045 278);
+  --pale-ink: oklch(0.9 0.025 84);
+
+  --background: var(--indigo-surface);
+  --foreground: var(--pale-ink);
+  --card: oklch(0.27 0.05 278);
+  --card-foreground: var(--pale-ink);
+  --popover: oklch(0.27 0.05 278);
+  --popover-foreground: var(--pale-ink);
+  --primary: var(--pale-ink);
+  --primary-foreground: var(--indigo-surface);
+  --secondary: oklch(0.3 0.05 278);
+  --secondary-foreground: var(--pale-ink);
+  --muted: oklch(0.3 0.05 278);
+  --muted-foreground: oklch(0.68 0.04 278);
+  --accent: oklch(0.32 0.055 278);
+  --accent-foreground: var(--pale-ink);
+  --destructive: oklch(0.62 0.17 27);
+  --destructive-foreground: var(--indigo-surface);
+  --border: oklch(0.9 0.025 84 / 0.16);
+  --input: oklch(0.9 0.025 84 / 0.22);
+  --ring: oklch(0.9 0.025 84 / 0.45);
+
+  --tile-blue: oklch(0.62 0.14 255);
+  --tile-yellow: oklch(0.82 0.13 84);
+  --tile-red: oklch(0.6 0.16 27);
+  --tile-black: oklch(0.4 0.03 280);
+  --tile-teal: oklch(0.75 0.09 190);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-tile-blue: var(--tile-blue);
+  --color-tile-yellow: var(--tile-yellow);
+  --color-tile-red: var(--tile-red);
+  --color-tile-black: var(--tile-black);
+  --color-tile-teal: var(--tile-teal);
+
+  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overscroll-behavior-y: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
